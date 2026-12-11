@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# GitHub Pages: https://dltldnr1994-ops.github.io/playbox/
+Sitemap: https://dltldnr1994-ops.github.io/playbox/sitemap.xml

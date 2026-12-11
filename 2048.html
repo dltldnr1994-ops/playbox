@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2048 Puzzle — Free Number Game for Keyboard &amp; Touch | PLAYBOX</title>
+<meta name="description" content="Slide and merge matching tiles to build 2048. Free number puzzle with arrow keys, WASD, swipe controls, five undos and an automatically saved best score.">
+<meta name="keywords" content="2048 game, 2048 puzzle, number puzzle, 2048 strategy, free puzzle game">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#07080c">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PLAYBOX">
+<meta property="og:title" content="2048 Puzzle — Free Number Game for Keyboard &amp; Touch | PLAYBOX">
+<meta property="og:description" content="Merge matching tiles to build 2048. Arrow keys and swipes both work, and your best score saves automatically.">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en-US",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you play 2048?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On a 4×4 board you press a direction to slide every tile that way. Tiles with the same number merge into one when they meet, and the goal is to build the 2048 tile."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does scoring work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every merge adds points equal to the value of the tile it creates. Two 4s make an 8 and score 8 points; two 1024s make a 2048 and score 2048 points."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I play on a phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Swipe up, down, left or right anywhere on the board. A short flick is enough, and each swipe counts as one move."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there an undo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can undo up to five times per game. One undo returns the board to the previous position, and the remaining count is shown on the button."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the game end at 2048?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Reaching 2048 shows a congratulations message, and choosing to keep going lets you push on towards 4096 and 8192."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my best score saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your best score is saved in your browser's local storage and is still there next time. It is never sent to a server, and clearing browser data removes it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I close the window mid-game?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A game in progress is not saved. Only the best score survives, so play a long run in one sitting rather than closing the tab."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html" aria-label="PLAYBOX home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      PLAY<span>BOX</span>
+    </a>
+    <nav class="nav" aria-label="Main menu">
+      <a href="index.html">Home</a>
+      <a href="reaction.html">Reaction</a>
+      <a href="memory.html">Memory</a>
+      <a href="color.html">Color</a>
+      <a href="2048.html" aria-current="page">2048</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>2048 Puzzle</span>
+    </nav>
+    <h1>🔢 2048 Puzzle</h1>
+    <p class="lead">Slide and merge matching numbers to build the 2048 tile. Play with the arrow keys or swipe on your phone — your best score saves automatically.</p>
+    <div class="meta" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:16px">
+      <span class="chip chip-lime">Arrow keys · WASD</span>
+      <span class="chip">Mobile swipe</span>
+      <span class="chip">5 undos</span>
+      <span class="chip">Best score saved</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="play-shell" aria-label="2048 puzzle game">
+      <div class="hud">
+        <div class="hud-item"><span>Score</span><strong id="hudScore">0</strong></div>
+        <div class="hud-item"><span>Best</span><strong id="hudBest">0</strong></div>
+        <div class="hud-item"><span>Moves</span><strong id="hudMoves">0</strong></div>
+      </div>
+
+      <div class="board-wrap" id="boardWrap">
+        <div class="pb-grid" id="grid">
+          <div class="pb-cell"></div><div class="pb-cell"></div><div class="pb-cell"></div><div class="pb-cell"></div>
+          <div class="pb-cell"></div><div class="pb-cell"></div><div class="pb-cell"></div><div class="pb-cell"></div>
+          <div class="pb-cell"></div><div class="pb-cell"></div><div class="pb-cell"></div><div class="pb-cell"></div>
+          <div class="pb-cell"></div><div class="pb-cell"></div><div class="pb-cell"></div><div class="pb-cell"></div>
+          <div class="pb-tiles" id="tiles"></div>
+        </div>
+        <div class="overlay" id="overlay">
+          <h3 id="ovTitle">Game over</h3>
+          <p id="ovText">Give it another go.</p>
+          <button class="btn btn-primary" id="ovBtn" type="button">New game</button>
+        </div>
+      </div>
+
+      <div class="board-tools">
+        <button class="btn btn-primary btn-sm" id="newBtn" type="button">New game</button>
+        <button class="btn btn-ghost btn-sm" id="undoBtn" type="button">Undo (5)</button>
+      </div>
+      <p class="hint">Keyboard: arrow keys or W A S D · Mobile: swipe the board up, down, left or right</p>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <article class="article">
+      <h2>What is 2048?</h2>
+      <p>2048 is a puzzle about sliding and merging number tiles on a 4×4 grid until you build <strong>the 2048 tile</strong>. The rules fit in three lines: pick a direction and every tile slides that way, tiles with the same number merge into one when they collide, and each move drops a new 2 or 4 into an empty square. When the board is full and nothing can merge, the game ends.</p>
+      <p>Learning it takes ten seconds. Scoring well is entirely about <strong>how you manage the board</strong>. Beginners end up with the big numbers piled in the middle and small ones scattered around the edges; the board jams and the run dies. Experienced players pin their biggest tile to one corner and move through a fixed set of directions so the board never collapses.</p>
+      <p>The game on this page is plain JavaScript with no libraries, and it takes both a keyboard and a touchscreen. Your best score stays in your browser and never reaches a server.</p>
+
+      <h2>Controls</h2>
+      <ul>
+        <li><strong>Desktop:</strong> press the arrow keys (← ↑ → ↓) or W A S D. The page handles scrolling for you.</li>
+        <li><strong>Mobile:</strong> swipe anywhere on the board in the direction you want. A short flick registers, and one swipe is one move.</li>
+        <li><strong>New game:</strong> the button resets the board. Any score in progress is lost.</li>
+        <li><strong>Undo:</strong> steps back to the previous position. Five per game, with the count on the button.</li>
+      </ul>
+      <div class="callout"><strong>Worth knowing:</strong> a direction that does not actually move a tile does not spawn a new one. If you slide left while every tile already sits against the left edge, nothing happens — which is a useful way to buy yourself a turn to think.</div>
+
+      <h2>Scoring and what your score means</h2>
+      <p>Points come from <strong>the tile a merge creates</strong>: 2 and 2 make 4 for 4 points, 512 and 512 make 1024 for 1024 points. A run's score therefore tracks roughly the sum of every tile it has produced, and building 2048 for the first time usually lands somewhere around 20,000 points.</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">2048 score bands and skill level</caption>
+          <thead><tr><th>Best score</th><th>Level</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Under 2,000</td><td>Beginner</td><td>Learning the rules. The board tends to clump in the middle.</td></tr>
+            <tr><td>2,000–5,000</td><td>Novice</td><td>Reaching the 256 or 512 tile.</td></tr>
+            <tr><td>5,000–12,000</td><td>Intermediate</td><td>Building 1024 and closing in on 2048.</td></tr>
+            <tr><td>12,000–25,000</td><td>Advanced</td><td>2048 reached with a board you can still control.</td></tr>
+            <tr><td>25,000+</td><td>Expert</td><td>4096 and beyond. Corner-locking has become habit.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>For reference, a first 2048 usually takes somewhere between 700 and 1,000 moves. Players who keep one pattern instead of changing direction impatiently get there sooner.</p>
+
+      <h2>Six strategies for a high score</h2>
+      <h3>1. Lock your biggest tile in a corner</h3>
+      <p>This is the rule everything else follows. Choose, say, the bottom-left corner as the home of your largest tile and run the rest of the board around it. Once a big tile drifts into the middle, free squares disappear and the game ends quickly.</p>
+      <h3>2. Lean on two directions</h3>
+      <p>With bottom-left locked, play mostly <strong>left and down</strong> and use up or right only when you need to reorganise. Mixing all four directions freely is how the big tile gets pulled out of its corner.</p>
+      <h3>3. Keep one row as a lock line</h3>
+      <p>Try not to disturb the row holding your largest numbers; do your merging in the other three. Even on a nearly full board the lock line keeps enough structure to survive.</p>
+      <h3>4. Do not corner your small tiles</h3>
+      <p>Scattering 2s and 4s into four different corners leaves nowhere to combine them later. Keep small numbers together on one side, away from the big tiles.</p>
+      <h3>5. Save undo for the decisive moment</h3>
+      <p>Use it when a big tile has just been pushed into the middle or the board is one move from jamming. Spending it on a merely mediocre move burns all five in a few minutes.</p>
+      <h3>6. Read the shape of the board, not the clock</h3>
+      <p>Once the moves feel automatic you will want to hammer the keys. 2048 is not a speed game. Before each press, look at <strong>where the empty square will appear</strong> — that habit alone roughly doubles most players' scores.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>How do you play 2048?</summary>
+          <p class="answer">On a 4×4 board you press a direction to slide every tile that way. Tiles with the same number merge into one when they meet, and the goal is to build the 2048 tile.</p>
+        </details>
+        <details>
+          <summary>How does scoring work?</summary>
+          <p class="answer">Every merge adds points equal to the value of the tile it creates. Two 4s make an 8 and score 8 points; two 1024s make a 2048 and score 2048 points.</p>
+        </details>
+        <details>
+          <summary>Can I play on a phone?</summary>
+          <p class="answer">Yes. Swipe up, down, left or right anywhere on the board. A short flick is enough, and each swipe counts as one move.</p>
+        </details>
+        <details>
+          <summary>Is there an undo?</summary>
+          <p class="answer">You can undo up to five times per game. One undo returns the board to the previous position, and the remaining count is shown on the button.</p>
+        </details>
+        <details>
+          <summary>Does the game end at 2048?</summary>
+          <p class="answer">No. Reaching 2048 shows a congratulations message, and choosing to keep going lets you push on towards 4096 and 8192.</p>
+        </details>
+        <details>
+          <summary>Is my best score saved?</summary>
+          <p class="answer">Your best score is saved in your browser's local storage and is still there next time. It is never sent to a server, and clearing browser data removes it.</p>
+        </details>
+        <details>
+          <summary>What happens if I close the window mid-game?</summary>
+          <p class="answer">A game in progress is not saved. Only the best score survives, so play a long run in one sitting rather than closing the tab.</p>
+        </details>
+      </div>
+
+      <section class="related">
+        <h2>Try another game</h2>
+        <div class="related-grid">
+          <a href="reaction.html"><span class="r-icon" aria-hidden="true">⚡</span><span><strong>Reaction Time Test</strong><span>Five-round reflex average</span></span></a>
+          <a href="memory.html"><span class="r-icon" aria-hidden="true">🧠</span><span><strong>Number Memory Test</strong><span>Remember and retype digits</span></span></a>
+          <a href="color.html"><span class="r-icon" aria-hidden="true">🎨</span><span><strong>Spot the Odd Color</strong><span>60-second color hunt</span></span></a>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html">
+          <span class="logo-mark" aria-hidden="true"></span>
+          PLAY<span>BOX</span>
+        </a>
+        <p>Free brain mini games that run in the browser with nothing to install. Reaction time, memory, color perception and 2048.</p>
+      </div>
+      <div>
+        <h4>Games</h4>
+        <ul class="footer-links">
+          <li><a href="reaction.html">Reaction Time Test</a></li>
+          <li><a href="memory.html">Number Memory Test</a></li>
+          <li><a href="color.html">Spot the Odd Color</a></li>
+          <li><a href="2048.html">2048 Puzzle</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> PLAYBOX. All rights reserved.</span>
+      <span>Your best score is stored only in your browser.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var N = 4;
+  var BEST_KEY = 'playbox.2048.best';
+  var UNDO_LIMIT = 5;
+
+  var gridEl = document.getElementById('grid');
+  var tilesEl = document.getElementById('tiles');
+  var boardWrap = document.getElementById('boardWrap');
+  var hudScore = document.getElementById('hudScore');
+  var hudBest = document.getElementById('hudBest');
+  var hudMoves = document.getElementById('hudMoves');
+  var overlay = document.getElementById('overlay');
+  var ovTitle = document.getElementById('ovTitle');
+  var ovText = document.getElementById('ovText');
+  var ovBtn = document.getElementById('ovBtn');
+  var newBtn = document.getElementById('newBtn');
+  var undoBtn = document.getElementById('undoBtn');
+
+  var grid = [];          // N x N of tile objects or null
+  var tiles = [];         // all tile objects (including dead, for render)
+  var score = 0;
+  var moves = 0;
+  var undosLeft = UNDO_LIMIT;
+  var history = [];
+  var uid = 0;
+  var over = false;
+  var won = false;
+  var keepGoing = false;
+
+  try {
+    var b = Number(localStorage.getItem(BEST_KEY));
+    hudBest.textContent = String(b || 0);
+  } catch (e) { /* ignore */ }
+
+  function bestScore() {
+    try { return Number(localStorage.getItem(BEST_KEY)) || 0; } catch (e) { return 0; }
+  }
+  function saveBest(v) {
+    try { localStorage.setItem(BEST_KEY, String(v)); } catch (e) { /* ignore */ }
+  }
+
+  function emptyGrid() {
+    var g = [];
+    for (var r = 0; r < N; r++) {
+      g.push([null, null, null, null]);
+    }
+    return g;
+  }
+
+  function metrics() {
+    var gap = parseFloat(window.getComputedStyle(gridEl).gap) || 10;
+    var w = gridEl.clientWidth;
+    var cell = (w - gap * (N - 1)) / N;
+    return { gap: gap, cell: cell };
+  }
+
+  function place(el, r, c) {
+    var m = metrics();
+    el.style.width = m.cell + 'px';
+    el.style.height = m.cell + 'px';
+    el.style.transform = 'translate(' + (c * (m.cell + m.gap)) + 'px,' + (r * (m.cell + m.gap)) + 'px)';
+  }
+
+  function classFor(v) {
+    if (v <= 2048) return 't' + v;
+    return 'tbig';
+  }
+
+  function createTileEl(tile) {
+    var el = document.createElement('div');
+    el.className = 'pb-tile ' + classFor(tile.value) + ' is-new';
+    el.textContent = String(tile.value);
+    tilesEl.appendChild(el);
+    tile.el = el;
+    place(el, tile.r, tile.c);
+    window.setTimeout(function () { el.classList.remove('is-new'); }, 180);
+    return el;
+  }
+
+  function updateTileEl(tile) {
+    tile.el.className = 'pb-tile ' + classFor(tile.value);
+    tile.el.textContent = String(tile.value);
+    place(tile.el, tile.r, tile.c);
+    tile.el.classList.add('is-merged');
+    window.setTimeout(function () { tile.el.classList.remove('is-merged'); }, 200);
+  }
+
+  function render() {
+    tiles.forEach(function (t) {
+      if (t.dead) {
+        place(t.el, t.r, t.c);
+        t.el.style.opacity = '0';
+        window.setTimeout(function () { if (t.el && t.el.parentNode) t.el.parentNode.removeChild(t.el); }, 140);
+        return;
+      }
+      if (!t.el) { createTileEl(t); return; }
+      t.el.className = 'pb-tile ' + classFor(t.value);
+      t.el.textContent = String(t.value);
+      place(t.el, t.r, t.c);
+      if (t.merged) {
+        t.el.classList.add('is-merged');
+        window.setTimeout(function () { if (t.el) t.el.classList.remove('is-merged'); }, 200);
+      }
+    });
+    tiles = tiles.filter(function (t) { return !t.dead; });
+    tiles.forEach(function (t) { t.merged = false; });
+  }
+
+  function addRandomTile() {
+    var empties = [];
+    for (var r = 0; r < N; r++) {
+      for (var c = 0; c < N; c++) {
+        if (!grid[r][c]) empties.push([r, c]);
+      }
+    }
+    if (!empties.length) return null;
+    var pick = empties[Math.floor(Math.random() * empties.length)];
+    var t = {
+      id: ++uid,
+      value: Math.random() < 0.9 ? 2 : 4,
+      r: pick[0],
+      c: pick[1],
+      merged: false,
+      dead: false
+    };
+    grid[t.r][t.c] = t;
+    tiles.push(t);
+    return t;
+  }
+
+  function snapshot() {
+    var values = [];
+    for (var r = 0; r < N; r++) {
+      var row = [];
+      for (var c = 0; c < N; c++) row.push(grid[r][c] ? grid[r][c].value : 0);
+      values.push(row);
+    }
+    return { values: values, score: score, moves: moves };
+  }
+
+  function reset(keepHistory) {
+    gridEl.classList.remove('is-locked');
+    tiles.forEach(function (t) { if (t.el && t.el.parentNode) t.el.parentNode.removeChild(t.el); });
+    tiles = [];
+    grid = emptyGrid();
+    score = 0;
+    moves = 0;
+    if (!keepHistory) { history = []; undosLeft = UNDO_LIMIT; }
+    over = false;
+    won = false;
+    keepGoing = false;
+    overlay.classList.remove('is-open');
+    undoBtn.textContent = 'Undo (' + undosLeft + ')';
+    addRandomTile();
+    addRandomTile();
+    render();
+    updateHud();
+  }
+
+  function updateHud() {
+    hudScore.textContent = String(score);
+    hudMoves.textContent = String(moves);
+    var b = bestScore();
+    hudBest.textContent = String(Math.max(b, score));
+    if (score > b) saveBest(score);
+  }
+
+  function inside(r, c) { return r >= 0 && r < N && c >= 0 && c < N; }
+
+  function move(dir) {
+    if (over || (won && !keepGoing)) return;
+    var dr = 0, dc = 0;
+    if (dir === 'up') dr = -1;
+    else if (dir === 'down') dr = 1;
+    else if (dir === 'left') dc = -1;
+    else if (dir === 'right') dc = 1;
+    else return;
+
+    var before = snapshot();
+    var moved = false;
+    var gained = 0;
+
+    tiles.forEach(function (t) { t.merged = false; });
+
+    var rows = [0, 1, 2, 3];
+    var cols = [0, 1, 2, 3];
+    if (dr > 0) rows = [3, 2, 1, 0];
+    if (dc > 0) cols = [3, 2, 1, 0];
+
+    rows.forEach(function (r) {
+      cols.forEach(function (c) {
+        var tile = grid[r][c];
+        if (!tile) return;
+        var nr = r, nc = c;
+        while (true) {
+          var tr = nr + dr, tc = nc + dc;
+          if (!inside(tr, tc) || grid[tr][tc]) break;
+          nr = tr; nc = tc;
+        }
+        var fr = nr + dr, fc = nc + dc;
+        if (inside(fr, fc) && grid[fr][fc] && grid[fr][fc].value === tile.value && !grid[fr][fc].merged) {
+          var target = grid[fr][fc];
+          target.value *= 2;
+          target.merged = true;
+          gained += target.value;
+          if (target.value === 2048 && !won) { won = true; }
+          tile.dead = true;
+          tile.r = fr; tile.c = fc;
+          grid[r][c] = null;
+          moved = true;
+        } else if (nr !== r || nc !== c) {
+          grid[r][c] = null;
+          grid[nr][nc] = tile;
+          tile.r = nr; tile.c = nc;
+          moved = true;
+        }
+      });
+    });
+
+    if (!moved) return;
+
+    history.push(before);
+    if (history.length > 20) history.shift();
+    score += gained;
+    moves += 1;
+    if (undosLeft > 0) undoBtn.textContent = 'Undo (' + undosLeft + ')';
+
+    addRandomTile();
+    render();
+    updateHud();
+    checkState();
+  }
+
+  function canMove() {
+    for (var r = 0; r < N; r++) {
+      for (var c = 0; c < N; c++) {
+        if (!grid[r][c]) return true;
+        var v = grid[r][c].value;
+        if (c + 1 < N && grid[r][c + 1] && grid[r][c + 1].value === v) return true;
+        if (r + 1 < N && grid[r + 1][c] && grid[r + 1][c].value === v) return true;
+      }
+    }
+    return false;
+  }
+
+  function checkState() {
+    if (won && !keepGoing) {
+      over = false;
+      ovTitle.textContent = '🎉 2048 reached!';
+      ovText.innerHTML = 'Score <strong style="color:#c6ff4a">' + score + '</strong> · ' + moves + ' moves<br>You can keep going for 4096.';
+      ovBtn.textContent = 'Keep going';
+      ovBtn.setAttribute('data-action', 'continue');
+      overlay.classList.add('is-open');
+      return;
+    }
+    if (!canMove()) {
+      over = true;
+      ovTitle.textContent = 'Game over';
+      ovText.innerHTML = 'Final score <strong style="color:#c6ff4a">' + score + '</strong> · ' + moves + ' moves<br>Best score ' + bestScore();
+      ovBtn.textContent = 'New game';
+      ovBtn.setAttribute('data-action', 'new');
+      overlay.classList.add('is-open');
+    }
+  }
+
+  function undo() {
+    if (!history.length || undosLeft <= 0) return;
+    if (over) return;
+    var snap = history.pop();
+    undosLeft -= 1;
+    var newTiles = [];
+    // clear every existing element and redraw the state from scratch
+    tiles.forEach(function (t) { if (t.el && t.el.parentNode) t.el.parentNode.removeChild(t.el); });
+    tiles = [];
+    grid = emptyGrid();
+    for (var r = 0; r < N; r++) {
+      for (var c = 0; c < N; c++) {
+        var v = snap.values[r][c];
+        if (v) {
+          var t = { id: ++uid, value: v, r: r, c: c, merged: false, dead: false };
+          grid[r][c] = t;
+          newTiles.push(t);
+        }
+      }
+    }
+    tiles = newTiles;
+    score = snap.score;
+    moves = snap.moves;
+    won = false;
+    keepGoing = false;
+    overlay.classList.remove('is-open');
+    render();
+    updateHud();
+    undoBtn.textContent = 'Undo (' + undosLeft + ')';
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var map = {
+      ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
+      w: 'up', a: 'left', s: 'down', d: 'right',
+      W: 'up', A: 'left', S: 'down', D: 'right'
+    };
+    var dir = map[e.key];
+    if (!dir) return;
+    if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    var rect = boardWrap.getBoundingClientRect();
+    if (rect.bottom < 40 || rect.top > window.innerHeight - 40) return;
+    e.preventDefault();
+    move(dir);
+  });
+
+  var touchX = 0, touchY = 0, touching = false;
+  boardWrap.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) return;
+    touching = true;
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+  }, { passive: true });
+
+  boardWrap.addEventListener('touchmove', function (e) {
+    if (touching) e.preventDefault();
+  }, { passive: false });
+
+  boardWrap.addEventListener('touchend', function (e) {
+    if (!touching) return;
+    touching = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - touchX;
+    var dy = t.clientY - touchY;
+    var ax = Math.abs(dx), ay = Math.abs(dy);
+    if (Math.max(ax, ay) < 22) return;
+    if (ax > ay) move(dx > 0 ? 'right' : 'left');
+    else move(dy > 0 ? 'down' : 'up');
+  }, { passive: true });
+
+  // mouse drag also works, as a desktop fallback
+  var mouseDown = false, mx = 0, my = 0;
+  boardWrap.addEventListener('mousedown', function (e) {
+    mouseDown = true; mx = e.clientX; my = e.clientY;
+  });
+  boardWrap.addEventListener('mouseup', function (e) {
+    if (!mouseDown) return;
+    mouseDown = false;
+    var dx = e.clientX - mx, dy = e.clientY - my;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 30) return;
+    if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? 'right' : 'left');
+    else move(dy > 0 ? 'down' : 'up');
+  });
+
+  ovBtn.addEventListener('click', function () {
+    var action = ovBtn.getAttribute('data-action');
+    if (action === 'continue') {
+      keepGoing = true;
+      overlay.classList.remove('is-open');
+      return;
+    }
+    reset(false);
+  });
+
+  newBtn.addEventListener('click', function () {
+    if (moves > 0 && !over && !window.confirm('End the game in progress and start a new one?')) return;
+    reset(false);
+  });
+
+  undoBtn.addEventListener('click', undo);
+
+  window.addEventListener('resize', function () {
+    tiles.forEach(function (t) { if (t.el) place(t.el, t.r, t.c); });
+  });
+
+  reset(false);
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

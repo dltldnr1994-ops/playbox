@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot the Odd Color — 60-Second Color Test | PLAYBOX</title>
+<meta name="description" content="One tile is ever so slightly different. Find it before the 60-second clock runs out — the board grows and the color gap shrinks as you level up.">
+<meta name="keywords" content="color test, color perception test, spot the different color, shade test, eye test game">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#07080c">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PLAYBOX">
+<meta property="og:title" content="Spot the Odd Color — 60-Second Color Test | PLAYBOX">
+<meta property="og:description" content="Find the slightly different tile in 60 seconds. A free color perception test that gets harder as you go.">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en-US",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does a color test measure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It looks at visual discrimination — how finely you can separate two similar colors — and at search speed, how efficiently you sweep a wide area for a target. It is not a diagnostic test for color vision deficiency."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the score calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each correct tile is worth 10 points plus the current level, so later rounds are worth more. A wrong tap takes 3 seconds off the clock."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does screen brightness change my score?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Too much brightness, or a screen much brighter than the room, flattens small color differences. Match the brightness to the room lighting and turn off night mode or color filters while you play."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I play with color vision deficiency?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The odd tile also differs in lightness, so it is still findable to a degree. Rounds that lean on hue alone will be harder, so it is best not to worry about the score."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my best score saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your best score is saved in your browser's local storage and stays there on your next visit. It is never sent to a server, and clearing browser data deletes it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a pause button?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no separate pause button. Moving to another tab stops the clock for a moment, but it picks up as soon as you return, so finishing a run in one sitting works best."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html" aria-label="PLAYBOX home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      PLAY<span>BOX</span>
+    </a>
+    <nav class="nav" aria-label="Main menu">
+      <a href="index.html">Home</a>
+      <a href="reaction.html">Reaction</a>
+      <a href="memory.html">Memory</a>
+      <a href="color.html" aria-current="page">Color</a>
+      <a href="2048.html">2048</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Spot the Odd Color</span>
+    </nav>
+    <h1>🎨 Spot the Odd Color</h1>
+    <p class="lead">Every tile matches except one. Find as many odd tiles as you can in 60 seconds — the board grows and the gap between colors narrows, so the real test starts later.</p>
+    <div class="meta" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:16px">
+      <span class="chip chip-lime">60-second run</span>
+      <span class="chip">Growing board</span>
+      <span class="chip">Touch friendly</span>
+      <span class="chip">Best score saved</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="play-shell" aria-label="Odd color game">
+      <div class="hud">
+        <div class="hud-item"><span>Score</span><strong id="hudScore">0</strong></div>
+        <div class="hud-item"><span>Level</span><strong id="hudLevel">1</strong></div>
+        <div class="hud-item"><span>Time left</span><strong id="hudTime">60.0</strong></div>
+        <div class="hud-item"><span>Best</span><strong id="hudBest">—</strong></div>
+      </div>
+      <div class="timer-track" aria-hidden="true"><div class="timer-fill" id="timerFill"></div></div>
+
+      <div class="board-wrap">
+        <div class="color-board" id="board" role="group" aria-label="Color tile board"></div>
+        <div class="overlay is-open" id="overlay">
+          <h3 id="ovTitle">🎨 Ready to go?</h3>
+          <p id="ovText">Find the tile with the different color before the clock runs out.<br>A wrong tap costs 3 seconds. Press Start and the timer begins.</p>
+          <button class="btn btn-primary" id="startBtn" type="button">Start</button>
+        </div>
+      </div>
+
+      <div class="board-tools">
+        <button class="btn btn-ghost btn-sm" id="restartBtn" type="button">Start over</button>
+      </div>
+      <p class="hint">The keyboard starts and restarts the game. Pick tiles with a mouse or a finger.</p>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <article class="article">
+      <h2>What is Spot the Odd Color?</h2>
+      <p>This game hides <strong>one tile that is a shade off</strong> among a grid of matching tiles. It opens on a friendly 2×2 board, but every correct answer enlarges the grid and shrinks the difference, until finding the odd one means staring at the screen for a good few seconds.</p>
+      <p>Two abilities are at work. The first is <strong>visual discrimination</strong> — how precisely you separate two colors that sit close together. The second is <strong>visual search speed</strong> — how efficiently you sweep a large area for a target. Two people with the same eye for color can end up far apart in score simply because one scans the board in a smarter order.</p>
+      <p>Designers, photo retouchers and print proofers can use it as a light warm-up; everyone else can use it to find out how good their eye really is. No account is needed, and the score stays in your browser.</p>
+
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Start:</strong> press Start and the 60-second clock begins.</li>
+        <li><strong>Search:</strong> find the single tile with a different color and click or tap it.</li>
+        <li><strong>Correct:</strong> you score, then move up a level. The board gets bigger or the difference gets smaller.</li>
+        <li><strong>Wrong:</strong> 3 seconds come off the clock and the screen flashes red. The same round stays on screen.</li>
+        <li><strong>Finish:</strong> when the clock hits zero you see your final score and your best. The best score saves automatically.</li>
+      </ol>
+      <div class="callout"><strong>Clock management:</strong> spending more than ten seconds on one board drains the remaining time fast. If you cannot find it in three to five seconds, move your eyes somewhere else. Holding on often costs more than the 3-second penalty.</div>
+
+      <h2>Scoring and level structure</h2>
+      <p>A correct tile is worth <strong>10 points plus the current level</strong>: 11 points on level 1, 20 points on level 10. Because later rounds pay more, keeping your focus through the back half of the run matters more than racing through the first few levels.</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Board size and difficulty by level</caption>
+          <thead><tr><th>Level</th><th>Board</th><th>Tiles</th><th>Color gap</th></tr></thead>
+          <tbody>
+            <tr><td>1–2</td><td>2 × 2</td><td>4</td><td>Very large</td></tr>
+            <tr><td>3–4</td><td>3 × 3</td><td>9</td><td>Large</td></tr>
+            <tr><td>5–7</td><td>4 × 4</td><td>16</td><td>Moderate</td></tr>
+            <tr><td>8–11</td><td>5 × 5</td><td>25</td><td>Small</td></tr>
+            <tr><td>12+</td><td>6 × 6</td><td>36</td><td>Very small</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Thirty or more correct boards in 60 seconds is a strong run. Ten to fifteen is the middle of the pack, and past twenty means your eyes are adapting quickly even as the grids grow. Because penalties shift the final number, look at how many boards you cleared alongside the score.</p>
+
+      <h2>Five habits that raise your score</h2>
+      <h3>1. Take the whole board in at once</h3>
+      <p>Comparing tiles two at a time doubles the work. Let your gaze go slightly soft and <strong>let the odd tile come to you</strong> — peripheral vision is often faster at spotting a mismatch than a deliberate side-by-side check.</p>
+      <h3>2. Start at the edges</h3>
+      <p>Eyes drift to the center first, which is why the odd tile feels like it is always on the outside. The placement is random, but working the border first genuinely shortens your search time.</p>
+      <h3>3. Turn the brightness down</h3>
+      <p>An over-bright screen washes colors toward white and swallows small differences. Night mode and blue light filters distort color, so switch them off while you play.</p>
+      <h3>4. Do not fear a wrong guess</h3>
+      <p>A 3-second penalty is smaller than it feels. A quick guess usually beats twelve seconds of hunting — up to two guesses per board, then slow down and look properly.</p>
+      <h3>5. Break the minute into thirds</h3>
+      <p>Play the first twenty seconds for speed, the middle twenty for accuracy and the last twenty for speed again. In the final ten seconds, ignore the clock and concentrate on one board.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What does a color test measure?</summary>
+          <p class="answer">It looks at visual discrimination — how finely you can separate two similar colors — and at search speed, how efficiently you sweep a wide area for a target. It is not a diagnostic test for color vision deficiency.</p>
+        </details>
+        <details>
+          <summary>How is the score calculated?</summary>
+          <p class="answer">Each correct tile is worth 10 points plus the current level, so later rounds are worth more. A wrong tap takes 3 seconds off the clock.</p>
+        </details>
+        <details>
+          <summary>Does screen brightness change my score?</summary>
+          <p class="answer">Yes. Too much brightness, or a screen much brighter than the room, flattens small color differences. Match the brightness to the room lighting and turn off night mode or color filters while you play.</p>
+        </details>
+        <details>
+          <summary>Can I play with color vision deficiency?</summary>
+          <p class="answer">The odd tile also differs in lightness, so it is still findable to a degree. Rounds that lean on hue alone will be harder, so it is best not to worry about the score.</p>
+        </details>
+        <details>
+          <summary>Is my best score saved?</summary>
+          <p class="answer">Your best score is saved in your browser's local storage and stays there on your next visit. It is never sent to a server, and clearing browser data deletes it.</p>
+        </details>
+        <details>
+          <summary>Is there a pause button?</summary>
+          <p class="answer">There is no separate pause button. Moving to another tab stops the clock for a moment, but it picks up as soon as you return, so finishing a run in one sitting works best.</p>
+        </details>
+      </div>
+
+      <section class="related">
+        <h2>Try another game</h2>
+        <div class="related-grid">
+          <a href="reaction.html"><span class="r-icon" aria-hidden="true">⚡</span><span><strong>Reaction Time Test</strong><span>Five-round reflex average</span></span></a>
+          <a href="memory.html"><span class="r-icon" aria-hidden="true">🧠</span><span><strong>Number Memory Test</strong><span>Remember and retype digits</span></span></a>
+          <a href="2048.html"><span class="r-icon" aria-hidden="true">🔢</span><span><strong>2048 Puzzle</strong><span>Merge tiles, build 2048</span></span></a>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html">
+          <span class="logo-mark" aria-hidden="true"></span>
+          PLAY<span>BOX</span>
+        </a>
+        <p>Free brain mini games that run in the browser with nothing to install. Reaction time, memory, color perception and 2048.</p>
+      </div>
+      <div>
+        <h4>Games</h4>
+        <ul class="footer-links">
+          <li><a href="reaction.html">Reaction Time Test</a></li>
+          <li><a href="memory.html">Number Memory Test</a></li>
+          <li><a href="color.html">Spot the Odd Color</a></li>
+          <li><a href="2048.html">2048 Puzzle</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> PLAYBOX. All rights reserved.</span>
+      <span>Scores are for fun and are not a color vision test.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var BEST_KEY = 'playbox.color.best';
+  var DURATION = 60;
+
+  var board = document.getElementById('board');
+  var overlay = document.getElementById('overlay');
+  var ovTitle = document.getElementById('ovTitle');
+  var ovText = document.getElementById('ovText');
+  var startBtn = document.getElementById('startBtn');
+  var restartBtn = document.getElementById('restartBtn');
+  var hudScore = document.getElementById('hudScore');
+  var hudLevel = document.getElementById('hudLevel');
+  var hudTime = document.getElementById('hudTime');
+  var hudBest = document.getElementById('hudBest');
+  var timerFill = document.getElementById('timerFill');
+
+  var score = 0;
+  var level = 1;
+  var timeLeft = DURATION;
+  var playing = false;
+  var locked = false;
+  var tick = null;
+  var oddIndex = -1;
+
+  function best() {
+    try { return Number(localStorage.getItem(BEST_KEY)) || 0; } catch (e) { return 0; }
+  }
+  function setBest(v) {
+    try { localStorage.setItem(BEST_KEY, String(v)); } catch (e) { /* ignore */ }
+  }
+
+  function gridForLevel() {
+    if (level <= 2) return 2;
+    if (level <= 4) return 3;
+    if (level <= 7) return 4;
+    if (level <= 11) return 5;
+    return 6;
+  }
+
+  function deltaForLevel() {
+    // the color gap narrows as the level rises (lightness, in percent)
+    var d = 15 - level * 0.9;
+    if (d < 3) d = 3;
+    return d;
+  }
+
+  function updateHud() {
+    hudScore.textContent = String(score);
+    hudLevel.textContent = String(level);
+    hudBest.textContent = best() ? String(best()) : '—';
+  }
+
+  function paintTime() {
+    hudTime.textContent = timeLeft.toFixed(1);
+    var pct = Math.max(0, Math.min(100, (timeLeft / DURATION) * 100));
+    timerFill.style.width = pct + '%';
+    timerFill.classList.toggle('is-low', timeLeft <= 10);
+  }
+
+  function newRound() {
+    var n = gridForLevel();
+    var total = n * n;
+    oddIndex = Math.floor(Math.random() * total);
+
+    var hue = Math.floor(Math.random() * 360);
+    var sat = 55 + Math.floor(Math.random() * 30);
+    var light = 45 + Math.floor(Math.random() * 14);
+    var delta = deltaForLevel();
+    var dir = Math.random() < 0.5 ? -1 : 1;
+    var oddLight = Math.max(18, Math.min(82, light + delta * dir));
+
+    board.style.gridTemplateColumns = 'repeat(' + n + ', minmax(0, 1fr))';
+    board.innerHTML = '';
+    board.classList.remove('is-locked');
+    locked = false;
+
+    for (var i = 0; i < total; i++) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      var l = (i === oddIndex) ? oddLight : light;
+      var s = sat;
+      // a tiny saturation shift too, so the odd tile is hard to spot by hue alone
+      if (i === oddIndex && Math.random() < 0.35) s = Math.max(30, sat - 6);
+      b.style.background = 'hsl(' + hue + ' ' + s + '% ' + l + '%)';
+      b.setAttribute('data-i', String(i));
+      b.setAttribute('aria-label', 'Color tile ' + (i + 1));
+      board.appendChild(b);
+    }
+  }
+
+  function correct(el) {
+    if (locked) return;
+    locked = true;
+    board.classList.add('is-locked');
+    el.classList.add('correct-flash');
+    score += 10 + level;
+    level += 1;
+    updateHud();
+    window.setTimeout(function () {
+      if (!playing) return;
+      newRound();
+    }, 130);
+  }
+
+  function wrong(el) {
+    if (locked) return;
+    timeLeft = Math.max(0, timeLeft - 3);
+    paintTime();
+    el.classList.add('wrong-flash');
+    window.setTimeout(function () { el.classList.remove('wrong-flash'); }, 320);
+    if (timeLeft <= 0) endGame();
+  }
+
+  board.addEventListener('click', function (e) {
+    var btn = e.target.closest('button');
+    if (!btn || !playing) return;
+    if (Number(btn.getAttribute('data-i')) === oddIndex) correct(btn);
+    else wrong(btn);
+  });
+
+  function startGame() {
+    score = 0;
+    level = 1;
+    timeLeft = DURATION;
+    playing = true;
+    overlay.classList.remove('is-open');
+    updateHud();
+    paintTime();
+    newRound();
+    if (tick) window.clearInterval(tick);
+    tick = window.setInterval(function () {
+      if (document.hidden) return;
+      timeLeft -= 0.1;
+      if (timeLeft <= 0) {
+        timeLeft = 0;
+        paintTime();
+        endGame();
+        return;
+      }
+      paintTime();
+    }, 100);
+  }
+
+  function endGame() {
+    playing = false;
+    if (tick) { window.clearInterval(tick); tick = null; }
+    board.classList.add('is-locked');
+    var prevBest = best();
+    var isNew = score > prevBest;
+    if (isNew) setBest(score);
+    updateHud();
+    ovTitle.textContent = isNew ? '🏆 New best score!' : '⏱ Time is up';
+    ovText.innerHTML = 'Final score <strong style="color:#c6ff4a;font-size:22px">' + score + '</strong> · level reached <strong>' + level + '</strong><br>Best score ' + Math.max(prevBest, score);
+    startBtn.textContent = 'Play again';
+    overlay.classList.add('is-open');
+  }
+
+  startBtn.addEventListener('click', startGame);
+  restartBtn.addEventListener('click', function () {
+    if (playing) {
+      if (!window.confirm('End the game in progress and start over?')) return;
+    }
+    startGame();
+  });
+
+  updateHud();
+  paintTime();
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

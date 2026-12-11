@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reaction Time Test — 5-Round Average &amp; Grade | PLAYBOX</title>
+<meta name="description" content="Click the moment the screen turns green. This reaction time test averages five rounds, grades your speed, and explains what an average reaction time looks like.">
+<meta name="keywords" content="reaction time test, reaction speed, average reaction time, ms test, reflex test">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#07080c">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PLAYBOX">
+<meta property="og:title" content="Reaction Time Test — 5-Round Average &amp; Grade | PLAYBOX">
+<meta property="og:description" content="Click when the screen turns green. Get your five-round average, your grade and ways to improve, all in one minute.">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en-US",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a normal average reaction time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For adults, seeing something on screen and clicking a mouse usually takes roughly 250 to 300 milliseconds. People in their twenties tend to be a little faster than people in their thirties to fifties, and the spread between individuals and between devices is larger than the age effect."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why five rounds instead of one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A single measurement swings widely with nerves and screen conditions. Averaging five rounds cancels most of that luck and gives a steadier picture of your real speed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I click too early?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Clicking before the screen turns green voids that round and restarts it. It is there to stop people from guessing the timing, and the voided attempt is never counted in your average."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I take the test on a phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Tap the big panel with your finger. Touchscreens usually read 20 to 50 milliseconds slower than a desktop mouse because of input and display lag, so compare phone scores with phone scores."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my score saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your best average is saved in your browser's local storage. It is never sent to a server, and clearing your browser data removes it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I share my result?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Press the copy button on the result card and your average and grade are copied as a single line you can paste into a message or a social post."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html" aria-label="PLAYBOX home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      PLAY<span>BOX</span>
+    </a>
+    <nav class="nav" aria-label="Main menu">
+      <a href="index.html">Home</a>
+      <a href="reaction.html" aria-current="page">Reaction</a>
+      <a href="memory.html">Memory</a>
+      <a href="color.html">Color</a>
+      <a href="2048.html">2048</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Reaction Time Test</span>
+    </nav>
+    <h1>⚡ Reaction Time Test</h1>
+    <p class="lead">Click the moment the screen turns green. Five rounds are averaged into one number, and that number gets a grade.</p>
+    <div class="meta" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:16px">
+      <span class="chip chip-lime">5-round average</span>
+      <span class="chip">About 1 min</span>
+      <span class="chip">Touch friendly</span>
+      <span class="chip">Space bar works</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="play-shell" aria-label="Reaction time test game">
+      <div class="hud">
+        <div class="hud-item"><span>Round</span><strong id="hudRound">0 / 5</strong></div>
+        <div class="hud-item"><span>Average</span><strong id="hudAvg">— ms</strong></div>
+        <div class="hud-item"><span>Best</span><strong id="hudBest">— ms</strong></div>
+      </div>
+
+      <div id="stage" class="reaction-stage" data-state="idle" role="button" tabindex="0"
+           aria-label="Start the reaction test. Click or press the space bar.">
+        <div>
+          <p class="stage-kicker" id="stageKicker">READY?</p>
+          <p class="stage-main" id="stageMain">Click to start</p>
+          <p class="stage-sub" id="stageSub">When the red panel turns green, click. Five rounds are averaged. The space bar works too.</p>
+        </div>
+      </div>
+
+      <div class="rounds" id="rounds" aria-live="polite"></div>
+
+      <div class="result-card" id="resultCard" hidden>
+        <h3>Your result</h3>
+        <p class="result-big" id="resultAvg">— ms</p>
+        <p class="result-grade" id="resultGrade"></p>
+        <div class="share-line" id="shareLine"></div>
+        <div class="share-actions">
+          <button class="btn btn-primary btn-sm" id="copyBtn" type="button">Copy result</button>
+          <button class="btn btn-ghost btn-sm" id="retryBtn" type="button">Run again</button>
+          <a class="btn btn-ghost btn-sm" href="memory.html">Memory test →</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <article class="article">
+      <h2>What is a reaction time test?</h2>
+      <p>A reaction time test measures <strong>the gap between noticing something and acting on it</strong>. The screen changes color, you click, and the interval is recorded in milliseconds — thousandths of a second.</p>
+      <p>That number is about more than arcade skill. It is the same gap that sits between seeing brake lights and pressing the pedal, between a ball leaving a hand and your body answering it, or between someone finishing a sentence on a call and you taking your turn. Checking your own number once is interesting; checking it regularly turns it into a rough gauge of how you are doing that day. Compare a night after five hours of sleep with a morning after coffee, or an alert mid-morning with the 3 p.m. slump.</p>
+      <p>This test needs no account and no download. The whole panel behaves as one large button, so the mouse, a finger and the space bar all do the same thing on a desktop or a phone.</p>
+
+      <h2>How to take the test — five steps</h2>
+      <ol>
+        <li><strong>Start:</strong> click the panel or press the space bar. The round counter moves to 1 / 5.</li>
+        <li><strong>Wait:</strong> the panel stays a dull red. Do not click yet — wait for green.</li>
+        <li><strong>React:</strong> click the instant it turns green. The clock starts on the color change, not on your movement.</li>
+        <li><strong>Repeat:</strong> the next round starts on its own about 0.9 seconds later. Five rounds in total.</li>
+        <li><strong>Read the result:</strong> the average, a grade and a one-line share text appear. Copy it and compare with a friend.</li>
+      </ol>
+      <div class="callout"><strong>Careful:</strong> clicking before the green voids the round. You get a “Too soon” message and the same round restarts, and the voided attempt never enters your average.</div>
+
+      <h2>Average reaction times and grades</h2>
+      <p>The table below is a general reference for the time between a visual cue and a click or tap. Treat it as a starting point for reading your own score, not as a fixed standard. The same person can drift 30 to 50 milliseconds across a single day.</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Reaction time averages by grade</caption>
+          <thead><tr><th>Average</th><th>Grade</th><th>What it means</th></tr></thead>
+          <tbody>
+            <tr><td><strong>200 ms or less</strong></td><td>Lightning Fast</td><td>Pro gamer or athlete territory. Once device lag is counted, this is rare.</td></tr>
+            <tr><td>201–230 ms</td><td>Elite</td><td>Clearly quick among people who play games regularly.</td></tr>
+            <tr><td>231–260 ms</td><td>Above Average</td><td>Faster than the middle of the pack, and still improving with practice.</td></tr>
+            <tr><td>261–300 ms</td><td>Average</td><td>Where most adults land.</td></tr>
+            <tr><td>301–350 ms</td><td>Relaxed</td><td>A range where mood, focus and fatigue show up strongly.</td></tr>
+            <tr><td>351 ms or more</td><td>Take It Slow</td><td>Drowsiness, tiredness or device lag may be in the mix. Try again.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Human visual reaction has four stages stacked on top of each other: <strong>perception, decision, motor command and finger movement</strong>. Even at full attention there is a physical floor of roughly 100 milliseconds between a flash of light and a click, and display refresh (60 Hz means about 17 milliseconds per frame) plus mouse input lag are added on top of that.</p>
+
+      <h2>Six ways to improve your score</h2>
+      <h3>1. React, don't predict</h3>
+      <p>Counting down in your head — “it should change about now” — is exactly how you void a round. Watch the center of the panel loosely and let your hand move only when the color actually changes.</p>
+      <h3>2. Pre-load your finger</h3>
+      <p>Rest your index finger on the mouse button with your wrist on the desk, so the distance you have to travel is near zero. On a phone, keep your thumb close to the panel and your wrist anchored.</p>
+      <h3>3. Match screen brightness to the room</h3>
+      <p>A screen much darker or brighter than its surroundings slows down color change detection. Line the brightness up with the room lights and the readings settle.</p>
+      <h3>4. Treat the first round as a warm-up</h3>
+      <p>Round one catches eyes and hands that are not ready yet. It still counts toward the average, so if the result disappoints you, take a breath and run the whole thing again.</p>
+      <h3>5. Note your condition</h3>
+      <p>Sleep debt, caffeine and a heavy lunch all move reaction time directly. Testing at the same hour each day reveals your baseline, and lets you tell a real change from a bad afternoon.</p>
+      <h3>6. Don't grind for more than ten minutes</h3>
+      <p>Repeat runs feel easy at first, but past ten minutes attention falls and the numbers get worse. Several short sessions beat one long one.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What is a normal average reaction time?</summary>
+          <p class="answer">For adults, seeing something on screen and clicking a mouse usually takes roughly 250 to 300 milliseconds. People in their twenties tend to be a little faster than people in their thirties to fifties, and the spread between individuals and between devices is larger than the age effect.</p>
+        </details>
+        <details>
+          <summary>Why five rounds instead of one?</summary>
+          <p class="answer">A single measurement swings widely with nerves and screen conditions. Averaging five rounds cancels most of that luck and gives a steadier picture of your real speed.</p>
+        </details>
+        <details>
+          <summary>What happens if I click too early?</summary>
+          <p class="answer">Clicking before the screen turns green voids that round and restarts it. It is there to stop people from guessing the timing, and the voided attempt is never counted in your average.</p>
+        </details>
+        <details>
+          <summary>Can I take the test on a phone?</summary>
+          <p class="answer">Yes. Tap the big panel with your finger. Touchscreens usually read 20 to 50 milliseconds slower than a desktop mouse because of input and display lag, so compare phone scores with phone scores.</p>
+        </details>
+        <details>
+          <summary>Is my score saved?</summary>
+          <p class="answer">Your best average is saved in your browser's local storage. It is never sent to a server, and clearing your browser data removes it.</p>
+        </details>
+        <details>
+          <summary>How do I share my result?</summary>
+          <p class="answer">Press the copy button on the result card and your average and grade are copied as a single line you can paste into a message or a social post.</p>
+        </details>
+      </div>
+
+      <section class="related">
+        <h2>Try another game</h2>
+        <div class="related-grid">
+          <a href="memory.html"><span class="r-icon" aria-hidden="true">🧠</span><span><strong>Number Memory Test</strong><span>Remember and retype digits</span></span></a>
+          <a href="color.html"><span class="r-icon" aria-hidden="true">🎨</span><span><strong>Spot the Odd Color</strong><span>60-second color hunt</span></span></a>
+          <a href="2048.html"><span class="r-icon" aria-hidden="true">🔢</span><span><strong>2048 Puzzle</strong><span>Merge tiles, build 2048</span></span></a>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html">
+          <span class="logo-mark" aria-hidden="true"></span>
+          PLAY<span>BOX</span>
+        </a>
+        <p>Free brain mini games that run in the browser with nothing to install. Reaction time, memory, color perception and 2048.</p>
+      </div>
+      <div>
+        <h4>Games</h4>
+        <ul class="footer-links">
+          <li><a href="reaction.html">Reaction Time Test</a></li>
+          <li><a href="memory.html">Number Memory Test</a></li>
+          <li><a href="color.html">Spot the Odd Color</a></li>
+          <li><a href="2048.html">2048 Puzzle</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> PLAYBOX. All rights reserved.</span>
+      <span>Results are for entertainment and are not a medical or professional assessment.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var stage = document.getElementById('stage');
+  var kicker = document.getElementById('stageKicker');
+  var main = document.getElementById('stageMain');
+  var sub = document.getElementById('stageSub');
+  var hudRound = document.getElementById('hudRound');
+  var hudAvg = document.getElementById('hudAvg');
+  var hudBest = document.getElementById('hudBest');
+  var roundsBox = document.getElementById('rounds');
+  var resultCard = document.getElementById('resultCard');
+  var resultAvg = document.getElementById('resultAvg');
+  var resultGrade = document.getElementById('resultGrade');
+  var shareLine = document.getElementById('shareLine');
+  var copyBtn = document.getElementById('copyBtn');
+  var retryBtn = document.getElementById('retryBtn');
+
+  var TOTAL = 5;
+  var BEST_KEY = 'playbox.reaction.bestAvg';
+  var phase = 'idle';      // idle | wait | ready | flash | early | done
+  var results = [];
+  var timer = null;
+  var t0 = 0;
+  var lastGrade = '';
+
+  function fmt(n) { return Math.round(n) + 'ms'; }
+
+  function setStage(state, kickerText, mainText, subText) {
+    stage.setAttribute('data-state', state);
+    kicker.textContent = kickerText;
+    main.innerHTML = mainText;
+    sub.textContent = subText;
+  }
+
+  function avgOf(list) {
+    if (!list.length) return 0;
+    var sum = 0;
+    for (var i = 0; i < list.length; i++) sum += list[i];
+    return sum / list.length;
+  }
+
+  function gradeOf(ms) {
+    if (ms <= 200) return 'Lightning Fast · Top 1%';
+    if (ms <= 230) return 'Elite · Top 5%';
+    if (ms <= 260) return 'Above Average · Top 20%';
+    if (ms <= 300) return 'Average';
+    if (ms <= 350) return 'Relaxed · A little below average';
+    return 'Take It Slow · Give it another run';
+  }
+
+  function updateHud() {
+    hudRound.textContent = Math.min(results.length + (phase === 'ready' || phase === 'wait' || phase === 'early' ? 1 : 0), TOTAL) + ' / ' + TOTAL;
+    hudAvg.textContent = results.length ? Math.round(avgOf(results)) + ' ms' : '— ms';
+    var best = null;
+    try { best = localStorage.getItem(BEST_KEY); } catch (e) { best = null; }
+    hudBest.textContent = best ? best + ' ms' : '— ms';
+  }
+
+  function renderPills() {
+    roundsBox.innerHTML = '';
+    if (!results.length) return;
+    var best = Math.min.apply(null, results);
+    results.forEach(function (ms, i) {
+      var el = document.createElement('span');
+      el.className = 'round-pill' + (ms === best ? ' is-best' : '');
+      el.textContent = 'Round ' + (i + 1) + ' · ' + fmt(ms);
+      roundsBox.appendChild(el);
+    });
+  }
+
+  function nextRound() {
+    if (results.length >= TOTAL) { finish(); return; }
+    phase = 'wait';
+    setStage('wait', 'ROUND ' + (results.length + 1) + ' / ' + TOTAL,
+      'Wait for it…', 'Click the moment it turns green. Click now and the round is void.');
+    updateHud();
+    var delay = 1200 + Math.random() * 2800;
+    timer = window.setTimeout(function () {
+      phase = 'ready';
+      t0 = performance.now();
+      setStage('ready', 'Now!', 'Click!', 'Click now.');
+    }, delay);
+  }
+
+  function startRun() {
+    results = [];
+    lastGrade = '';
+    resultCard.hidden = true;
+    roundsBox.innerHTML = '';
+    hudAvg.textContent = '— ms';
+    nextRound();
+  }
+
+  function handleClick() {
+    if (phase === 'idle' || phase === 'done') { startRun(); return; }
+    if (phase === 'wait') {
+      window.clearTimeout(timer);
+      phase = 'early';
+      setStage('early', 'Too soon', 'Not yet!', 'Wait for green, then click. This round restarts in a moment.');
+      window.setTimeout(nextRound, 1100);
+      return;
+    }
+    if (phase === 'ready') {
+      var ms = Math.round(performance.now() - t0);
+      phase = 'flash';
+      results.push(ms);
+      renderPills();
+      updateHud();
+      setStage('result', 'ROUND ' + results.length, '<span class="stage-ms">' + ms + 'ms</span>',
+        results.length < TOTAL ? 'Setting up the next round…' : 'All five rounds done!');
+      if (results.length >= TOTAL) {
+        window.setTimeout(finish, 700);
+      } else {
+        window.setTimeout(nextRound, 900);
+      }
+    }
+  }
+
+  function finish() {
+    phase = 'done';
+    var avg = avgOf(results);
+    lastGrade = gradeOf(avg);
+    resultAvg.textContent = Math.round(avg) + 'ms';
+    resultGrade.textContent = lastGrade + ' · Best ' + fmt(Math.min.apply(null, results)) + ' / Slowest ' + fmt(Math.max.apply(null, results));
+    shareLine.textContent = 'My average reaction time: ' + Math.round(avg) + 'ms (' + lastGrade.split(' · ')[0] + ') · PLAYBOX Reaction Time Test';
+    resultCard.hidden = false;
+    setStage('result', 'Run complete', 'Click to run again', '5-round average ' + Math.round(avg) + 'ms · copy the result below.');
+    try {
+      var prev = localStorage.getItem(BEST_KEY);
+      if (!prev || avg < Number(prev)) localStorage.setItem(BEST_KEY, String(Math.round(avg)));
+    } catch (e) { /* ignore browsers that block storage */ }
+    updateHud();
+  }
+
+  stage.addEventListener('click', handleClick);
+  stage.addEventListener('keydown', function (e) {
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); handleClick(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === ' ' || e.key === 'Enter') && document.activeElement !== stage) {
+      if (e.target && /INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)) return;
+      e.preventDefault();
+      handleClick();
+    }
+  });
+
+  retryBtn.addEventListener('click', startRun);
+
+  copyBtn.addEventListener('click', function () {
+    var text = shareLine.textContent;
+    function done() {
+      copyBtn.textContent = 'Copied ✓';
+      window.setTimeout(function () { copyBtn.textContent = 'Copy result'; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (err) { copyBtn.textContent = 'Copy failed'; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  updateHud();
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
